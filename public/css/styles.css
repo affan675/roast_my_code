@@ -1,0 +1,451 @@
+/* === CSS Custom Properties (Dark Hacker-Judge Theme) === */
+:root {
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --text: #e0e0e0;
+  --accent: #00ff41;
+  --error: #ff0040;
+  --warning: #ff8800;
+  --btn-bg: #ff3333;
+  --btn-hover: #ff5555;
+  --card-bg: #1a1a1a;
+  --border-glow: 0 0 8px var(--accent);
+  --font-mono: 'Courier New', Courier, monospace;
+  --font-roast: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Layout === */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--accent);
+  box-shadow: var(--border-glow);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.guilty-stamp {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--error);
+  transform: rotate(-15deg);
+  text-shadow: 0 0 10px var(--error);
+  font-family: var(--font-roast);
+  margin: 0 1rem;
+}
+
+.achievement-badge {
+  background: var(--surface);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--accent);
+  font-size: 0.9rem;
+}
+
+.courtroom {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  padding: 1rem;
+  max-height: calc(100vh - 140px);
+}
+
+/* === Editor Panel === */
+.editor-panel {
+  flex: 6;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-wrapper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  background: #000;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.line-numbers {
+  width: 3rem;
+  background: #0d0d0d;
+  color: var(--accent);
+  padding: 0.5rem 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-y: hidden;
+  user-select: none;
+  border-right: 1px solid var(--accent);
+  white-space: pre;
+  counter-reset: line;
+}
+
+.line-numbers::before {
+  content: counter(line);
+  counter-increment: line;
+  display: block;
+}
+
+/* We'll generate line numbers via JS */
+
+#codeInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent);
+  resize: none;
+  outline: none;
+  tab-size: 2;
+  line-height: 1.6;
+}
+
+/* === Verdict Panel === */
+.verdict-panel {
+  flex: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verdict-placeholder {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+.verdict-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--error);
+  box-shadow: 0 0 20px var(--error), inset 0 0 20px rgba(255,0,0,0.2);
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+  animation: flickerBorder 1.5s infinite alternate;
+}
+
+.verdict-card.hidden {
+  display: none;
+}
+
+.confidence-bar-container {
+  height: 20px;
+  background: #222;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.confidence-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--error), var(--warning));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: white;
+  transition: width 0.5s ease-out;
+}
+
+.exhibit-a {
+  background: #1a0000;
+  border-left: 3px solid var(--error);
+  padding: 0.5rem;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--error);
+}
+
+.exhibit-a.hidden {
+  display: none;
+}
+
+.roast-text {
+  font-family: var(--font-roast);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--error);
+  text-shadow: 0 0 8px var(--error);
+  min-height: 2em;
+  word-wrap: break-word;
+}
+
+.roast-actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.3rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.icon-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.8rem;
+  background: var(--surface);
+  border-top: 1px solid var(--accent);
+  flex-wrap: wrap;
+}
+
+.gavel-btn {
+  background: var(--btn-bg);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1.3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--btn-bg);
+  animation: pulse 2s infinite;
+  transition: transform 0.1s;
+  font-weight: bold;
+}
+
+.gavel-btn:hover {
+  animation: shake 0.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px var(--btn-bg); }
+  50% { box-shadow: 0 0 25px var(--btn-bg), 0 0 40px var(--error); }
+  100% { box-shadow: 0 0 10px var(--btn-bg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* Hall of Shame */
+.hall-of-shame {
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--error);
+}
+
+.hall-of-shame h3 {
+  font-size: 0.9rem;
+  color: var(--error);
+  margin-bottom: 0.3rem;
+}
+
+#historyList {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  overflow-x: auto;
+  padding: 0.3rem 0;
+}
+
+#historyList li {
+  background: #1a1a1a;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  border: 1px solid var(--error);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transition: transform 0.1s;
+}
+
+#historyList li:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.5rem;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  font-size: 2rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#copyCardTextBtn {
+  margin-top: 1rem;
+  background: var(--btn-bg);
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px var(--accent);
+  font-weight: bold;
+  z-index: 1001;
+  animation: slideIn 0.3s ease-out;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes flickerBorder {
+  0% { border-color: var(--error); box-shadow: 0 0 10px var(--error); }
+  100% { border-color: #ff6666; box-shadow: 0 0 20px #ff6666; }
+}
+
+/* Achievements Page */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.achievement-card {
+  background: var(--surface);
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.achievement-card.unlocked {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.achievement-card.locked {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.achievement-card .ach-icon {
+  font-size: 2rem;
+}
+
+.achievement-card h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.achievement-card p {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.lock-icon {
+  font-size: 1.2rem;
+}
+
+.back-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-right: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .courtroom {
+    flex-direction: column;
+    max-height: none;
+  }
+  .editor-panel {
+    min-height: 300px;
+  }
+  .controls {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}

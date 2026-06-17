@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hall of Fame – Achievements</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-link">← Back to Courtroom</a>
+    <h1>🏆 Hall of Fame</h1>
+    <p id="achievementStats">Loading...</p>
+  </header>
+
+  <main class="achievements-grid" id="achievementsGrid"></main>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/features/achievementsData.js"></script>
+  <script src="js/features/achievements.js"></script>
+  <script>
+    // Simple script to render the gallery
+    document.addEventListener('DOMContentLoaded', () => {
+      const stats = Achievements.getStats();
+      const statsEl = document.getElementById('achievementStats');
+      statsEl.textContent = `You've unlocked ${stats.unlockedCount}/${stats.totalCount} achievements`;
+
+      const grid = document.getElementById('achievementsGrid');
+      const all = Achievements.getAllAchievements();
+      all.forEach(ach => {
+        const card = document.createElement('div');
+        card.className = 'achievement-card' + (ach.unlocked ? ' unlocked' : ' locked');
+        card.innerHTML = `
+          <span class="ach-icon">${ach.icon}</span>
+          <h3>${ach.title}</h3>
+          <p>${ach.description}</p>
+          <span class="lock-icon">${ach.unlocked ? '🔓' : '🔒'}</span>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

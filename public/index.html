@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roast My Code – Code Tribunal</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <style>
+    /* Achievement badge link */
+    .achievement-badge-link {
+      text-decoration: none;
+      display: inline-block;
+      transition:
+        transform 0.2s,
+        filter 0.2s;
+    }
+
+    .achievement-badge-link:hover .achievement-badge {
+      transform: scale(1.05);
+      filter: brightness(1.2);
+      box-shadow: 0 0 12px var(--accent);
+    }
+  </style>
+  <body>
+    <header>
+      <h1>⚖️ Code Tribunal</h1>
+      <div class="guilty-stamp">GUILTY</div>
+      <a href="achievements.html" class="achievement-badge-link">
+        <div
+          class="achievement-badge"
+          id="badgeCount"
+          title="View Achievements"
+        >
+          🏆 0/52
+        </div>
+      </a>
+    </header>
+
+    <main class="courtroom">
+      <!-- Left Panel: Code Editor -->
+      <section class="editor-panel" aria-label="Code editor panel">
+        <div class="editor-wrapper">
+          <div class="line-numbers" id="lineNumbers"></div>
+          <textarea
+            id="codeInput"
+            placeholder="Paste your miserable code here..."
+            spellcheck="false"
+            aria-label="Code input area"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Right Panel: Verdict -->
+      <section
+        class="verdict-panel"
+        id="verdictPanel"
+        aria-label="Verdict panel"
+      >
+        <div class="verdict-placeholder" id="verdictPlaceholder">
+          <p>Paste your code and hit the gavel</p>
+        </div>
+        <div class="verdict-card hidden" id="verdictCard">
+          <div class="confidence-bar-container" id="confidenceBarContainer">
+            <div class="confidence-bar" id="confidenceBar">100%</div>
+          </div>
+          <div class="exhibit-a hidden" id="exhibitA"></div>
+          <p class="roast-text" id="roastText"></p>
+          <div class="roast-actions">
+            <button id="copyRoastBtn" class="icon-btn" title="Copy roast">
+              📋
+            </button>
+            <button
+              id="generateCardBtn"
+              class="icon-btn"
+              title="Generate shareable card"
+            >
+              🪪
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="severity">
+        <label for="severitySlider"
+          >Severity: <span id="severityLabel">Snarky Comment</span></label
+        >
+        <input
+          type="range"
+          id="severitySlider"
+          min="0"
+          max="3"
+          value="1"
+          step="1"
+        />
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="ttsToggle" checked /> 🔊 TTS</label>
+        <label
+          ><input type="checkbox" id="execToggle" /> 🧪 Live Execution</label
+        >
+      </div>
+      <button id="roastBtn" class="gavel-btn">🔨 ROAST MY CODE</button>
+    </div>
+
+    <!-- Hall of Shame (footer) -->
+    <footer class="hall-of-shame" id="hallOfShame">
+      <h3>Hall of Shame</h3>
+      <ul id="historyList"></ul>
+    </footer>
+
+    <!-- Card Modal -->
+    <div id="cardModal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <div id="modalCardContent"></div>
+        <button id="copyCardTextBtn" class="btn">📋 Copy Card Text</button>
+      </div>
+    </div>
+
+    <!-- Achievement Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/patterns.js"></script>
+    <script src="js/core/analyzer.js"></script>
+    <script src="js/core/roastGenerator.js"></script>
+    <script src="js/features/tts.js"></script>
+    <script src="js/features/executor.js"></script>
+    <script src="js/features/cardGenerator.js"></script>
+    <script src="js/features/history.js"></script>
+    <script src="js/features/achievementsData.js"></script>
+    <script src="js/features/achievements.js"></script>
+    <script src="js/core/app.js"></script>
+  </body>
+</html>
